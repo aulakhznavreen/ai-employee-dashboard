@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Background */
+body {
+  background: radial-gradient(circle at top, #0f172a, #000000);
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Glow blobs */
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(59,130,246,0.25), transparent);
+  top: -150px;
+  left: -150px;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(168,85,247,0.25), transparent);
+  bottom: -150px;
+  right: -150px;
+  z-index: -1;
+}
+
+/* Glass */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+/* Button */
+.glow-btn {
+  background: linear-gradient(135deg, #3b82f6, #a855f7);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.glow-btn:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 20px rgba(59,130,246,0.6),
+    0 0 40px rgba(168,85,247,0.5);
+}
+
+.glow-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
